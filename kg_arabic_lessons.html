@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دروس العربية - KG Islamic Studies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-card {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .login-card h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .login-card p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Admin Panel */
+        .admin-header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .admin-header h1 {
+            color: #667eea;
+            font-size: 28px;
+        }
+
+        .logout-btn {
+            padding: 10px 25px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .admin-card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .user-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-email {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .user-expiry {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .user-expiry.expired {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .user-expiry.active {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-renew {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            margin-left: 10px;
+        }
+
+        /* Lesson Page */
+        .lesson-header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .lesson-title {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .lesson-subtitle {
+            font-size: 20px;
+            color: #666;
+        }
+
+        .lesson-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: #764ba2;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #667eea;
+            font-weight: 700;
+        }
+
+        .body-parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .body-part-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .body-part-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .body-part-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+        }
+
+        .body-part-arabic {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .body-part-english {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .body-part-pronunciation {
+            font-size: 16px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .learning-levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .level-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .level-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .level-card.foundation {
+            border-color: #28a745;
+        }
+
+        .level-card.developing {
+            border-color: #ffc107;
+        }
+
+        .level-card.extending {
+            border-color: #dc3545;
+        }
+
+        .level-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .level-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .level-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .activity-content {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .tracing-area {
+            background: white;
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 50px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .tracing-letter {
+            font-size: 120px;
+            color: #ccc;
+            font-weight: 700;
+            user-select: none;
+        }
+
+        .outcomes-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .outcomes-list li {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #333;
+            border-right: 5px solid #667eea;
+        }
+
+        .outcomes-list li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .learning-levels {
+                grid-template-columns: 1fr;
+            }
+            
+            .body-parts-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .welcome-text p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <h1>🌟 دروس العربية للتمهيدي</h1>
+            <p>تسجيل الدخول للمعلمات</p>
+            
+            <div id="loginError" class="error-message"></div>
+            
+            <div class="input-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="loginEmail" placeholder="أدخلي بريدك الإلكتروني">
+            </div>
+            
+            <button class="btn" onclick="login()">دخول</button>
+            
+            <p style="margin-top: 30px; font-size: 12px; color: #999;">
+                للحصول على صلاحية الدخول، تواصلي مع المشرفة
+            </p>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPage" class="container hidden">
+        <div class="admin-header">
+            <h1>👩‍💼 لوحة التحكم - إدارة الاشتراكات</h1>
+            <button class="logout-btn" onclick="logout()">تسجيل خروج</button>
+        </div>
+
+        <div id="adminSuccess" class="success-message"></div>
+        <div id="adminError" class="error-message"></div>
+
+        <div class="admin-grid">
+            <!-- Add User Card -->
+            <div class="admin-card">
+                <h2>➕ إضافة معلمة جديدة</h2>
+                
+                <div class="input-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="newUserEmail" placeholder="teacher@example.com">
+                </div>
+                
+                <div class="input-group">
+                    <label>مدة الاشتراك</label>
+                    <select id="subscriptionDuration" class="input-group input" style="width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px;">
+                        <option value="1">شهر واحد</option>
+                        <option value="3">3 أشهر</option>
+                        <option value="6">6 أشهر</option>
+                        <option value="12">سنة كاملة</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="addUser()">إضافة المعلمة</button>
+            </div>
+
+            <!-- Users List -->
+            <div class="admin-card">
+                <h2>👥 المعلمات المسجلات (<span id="userCount">0</span>)</h2>
+                <div id="usersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lesson Page -->
+    <div id="lessonPage" class="container hidden">
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h2>مرحباً <span id="teacherName"></span> 👋</h2>
+                <p>الدرس الأول: جسمي</p>
+            </div>
+            <button class="logout-btn" onclick="logout()">تسجيل خروج</button>
+        </div>
+
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <div class="lesson-title">جسمي 👦</div>
+            <div class="lesson-subtitle">الدرس الأول - المستوى التمهيدي</div>
+        </div>
+
+        <!-- 1. Greeting & Introduction -->
+        <div class="lesson-section">
+            <div class="section-title">🌅 التحية والتعارف</div>
+            <div class="activity-content">
+                <p style="font-size: 20px; line-height: 1.8; color: #333;">
+                    <strong>المعلمة:</strong> السلام عليكم يا أحبائي! 🌟<br>
+                    <strong>الأطفال:</strong> وعليكم السلام! 👋<br><br>
+                    <strong>المعلمة:</strong> كيف حالكم اليوم؟<br>
+                    <strong>الأطفال:</strong> بخير الحمد لله! 😊<br><br>
+                    <strong>نشاط:</strong> كل طفل يقول اسمه بالعربية ويلوّح بيده!
+                </p>
+            </div>
+        </div>
+
+        <!-- 2. Do Now - Tracing -->
+        <div class="lesson-section">
+            <div class="section-title">✏️ Do Now - التتبع والكتابة</div>
+            <div class="activity-content">
+                <p style="font-size: 18px; margin-bottom: 20px; color: #666;">
+                    نشاط تمهيدي: تتبع الأحرف العربية
+                </p>
+                <div class="tracing-area">
+                    <div class="tracing-letter">ج</div>
+                    <p style="color: #667eea; margin-top: 20px; font-size: 18px;">
+                        اتبعي الخط المنقط مع الأطفال ✨
+                    </p>
+                </div>
+                <div class="tracing-area">
+                    <div class="tracing-letter">س</div>
+                    <p style="color: #667eea; margin-top: 20px; font-size: 18px;">
+                        اتبعي الخط المنقط مع الأطفال ✨
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Learning Outcomes -->
+        <div class="lesson-section">
+            <div class="section-title">🎯 نواتج التعلم</div>
+            <div class="activity-content">
+                <p style="font-size: 20px; margin-bottom: 20px; color: #333; font-weight: 600;">
+                    بنهاية هذا الدرس يستطيع الطالب أن:
+                </p>
+                <ul class="outcomes-list">
+                    <li>يستمع ويميز بعض الأصوات من حوله</li>
+                    <li>يستمع ويحدد الصوت الأول للكلمة المسموعة</li>
+                    <li>يستمع ويشير إلى صورة لكلمة مألوفة</li>
+                    <li>يتواصل مع الآخرين بصرياً عند التحدث</li>
+                    <li>يسمي بعض أجزاء الجسم</li>
+                    <li>يتعرف العدد (1)</li>
+                    <li>يميز أصوات الحروف الهجائية (أ، ب)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 4. I Do - Teacher Modeling -->
+        <div class="lesson-section">
+            <div class="section-title">👩‍🏫 I Do - أنا أفعل (شرح المعلمة)</div>
+            <div class="activity-content">
+                <p style="font-size: 18px; margin-bottom: 25px; color: #333;">
+                    <strong>المعلمة تشرح أجزاء الجسم بطريقة تفاعلية:</strong>
+                </p>
+                
+                <div class="body-parts-grid">
+                    <div class="body-part-card">
+                        <div class="body-part-icon">👁️</div>
+                        <div class="body-part-arabic">عَيْن</div>
+                        <div class="body-part-english">Eye</div>
+                        <div class="body-part-pronunciation">(ayn)</div>
+                    </div>
+                    
+                    <div class="body-part-card">
+                        <div class="body-part-icon">👂</div>
+                        <div class="body-part-arabic">أُذُن</div>
+                        <div class="body-part-english">Ear</div>
+                        <div class="body-part-pronunciation">(udhun)</div>
+                    </div>
+                    
+                    <div class="body-part-card">
+                        <div class="body-part-icon">👃</div>
+                        <div class="body-part-arabic">أَنْف</div>
+                        <div class="body-part-english">Nose</div>
+                        <div class="body-part-pronunciation">(anf)</div>
+                    </div>
+                    
+                    <div class="body-part-card">
+                        <div class="body-part-icon">👄</div>
+                        <div class="body-part-arabic">فَم</div>
+                        <div class="body-part-english">Mouth</div>
+                        <div class="body-part-pronunciation">(fam)</div>
+                    </div>
+                    
+                    <div class="body-part-card">
+                        <div class="body-part-icon">✋</div>
+                        <div class="body-part-arabic">يَد</div>
+                        <div class="body-part-english">Hand</div>
+                        <div class="body-part-pronunciation">(yad)</div>
+                    </div>
+                    
+                    <div class="body-part-card">
+                        <div class="body-part-icon">🦶</div>
+                        <div class="body-part-arabic">رِجْل</div>
+                        <div class="body-part-english">Foot</div>
+                        <div class="body-part-pronunciation">(rijl)</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 25px; background: #fff3cd; border-radius: 15px; border-right: 5px solid #ffc107;">
+                    <strong style="font-size: 18px;">💡 نصيحة للمعلمة:</strong>
+                    <p style="margin-top: 10px; font-size: 16px; line-height: 1.6;">
+                        أشيري إلى جزء الجسم على نفسك واطلبي من الأطفال أن يشيروا إليه على أجسامهم. كرري النطق ببطء وبصوت واضح. اطلبي منهم تكرار الكلمة معك! 🎯
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. We Do - Guided Practice -->
+        <div class="lesson-section">
+            <div class="section-title">👥 We Do - نحن نفعل (نشاط جماعي)</div>
+            <div class="activity-content">
+                <h3 style="font-size: 24px; margin-bottom: 20px; color: #764ba2;">🎵 أغنية أجزاء الجسم</h3>
+                <div style="background: white; padding: 30px; border-radius: 15px; border: 3px solid #667eea;">
+                    <p style="font-size: 22px; line-height: 2; text-align: center; color: #333;">
+                        <strong>هذي عيني 👁️ (أشير للعين)</strong><br>
+                        <strong>وهذي أذني 👂 (أشير للأذن)</strong><br>
+                        <strong>وهذا أنفي 👃 (أشير للأنف)</strong><br>
+                        <strong>وهذا فمي 👄 (أشير للفم)</strong><br>
+                        <strong>يدي ويدي ✋✋ (أرفع اليدين)</strong><br>
+                        <strong>ورجلي ورجلي 🦶🦶 (أشير للرجلين)</strong>
+                    </p>
+                </div>
+                
+                <div style="margin-top: 25px; padding: 20px; background: #d1ecf1; border-radius: 10px; border-right: 5px solid #17a2b8;">
+                    <strong>📝 النشاط:</strong>
+                    <p style="margin-top: 10px; font-size: 16px; line-height: 1.6;">
+                        غني الأغنية مع الأطفال وقومي بالحركات معهم. كرري الأغنية 2-3 مرات حتى يحفظوها! 🎶
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. You Do - Independent Practice (3 Levels) -->
+        <div class="lesson-section">
+            <div class="section-title">✨ You Do - أنت تفعل (رحلة التعلم)</div>
+            <div class="activity-content">
+                <p style="font-size: 18px; margin-bottom: 25px; color: #666; text-align: center;">
+                    اختاري المستوى المناسب لكل طالب:
+                </p>
+                
+                <div class="learning-levels">
+                    <!-- Foundation Level -->
+                    <div class="level-card foundation" onclick="showLevelActivity('foundation')">
+                        <div class="level-icon">▭</div>
+                        <div class="level-title">المستوى الأساسي</div>
+                        <div class="level-description">Foundation Level<br>للطلاب المبتدئين</div>
+                    </div>
+                    
+                    <!-- Developing Level -->
+                    <div class="level-card developing" onclick="showLevelActivity('developing')">
+                        <div class="level-icon">⬡</div>
+                        <div class="level-title">المستوى المتطور</div>
+                        <div class="level-description">Developing Level<br>للطلاب المتوسطين</div>
+                    </div>
+                    
+                    <!-- Extending Level -->
+                    <div class="level-card extending" onclick="showLevelActivity('extending')">
+                        <div class="level-icon">⏳</div>
+                        <div class="level-title">مستوى التحدي</div>
+                        <div class="level-description">Challenge Level<br>للطلاب المتقدمين</div>
+                    </div>
+                </div>
+                
+                <!-- Activity Details (Hidden by default) -->
+                <div id="foundationActivity" class="hidden" style="margin-top: 30px; padding: 30px; background: #d4edda; border-radius: 15px; border: 3px solid #28a745;">
+                    <h3 style="font-size: 24px; margin-bottom: 20px; color: #155724;">▭ نشاط المستوى الأساسي</h3>
+                    <p style="font-size: 18px; line-height: 1.8; color: #333;">
+                        <strong>النشاط:</strong> أشير إلى أجزاء الجسم عند سماع الكلمة<br><br>
+                        <strong>التعليمات:</strong><br>
+                        1. المعلمة تقول: "أين عينك؟" 👁️<br>
+                        2. الطفل يشير إلى عينه<br>
+                        3. كرري مع باقي الأجزاء: أذن، أنف، فم، يد، رجل<br><br>
+                        <strong>الهدف:</strong> التعرف على أجزاء الجسم والإشارة إليها ✅
+                    </p>
+                </div>
+                
+                <div id="developingActivity" class="hidden" style="margin-top: 30px; padding: 30px; background: #fff3cd; border-radius: 15px; border: 3px solid #ffc107;">
+                    <h3 style="font-size: 24px; margin-bottom: 20px; color: #856404;">⬡ نشاط المستوى المتطور</h3>
+                    <p style="font-size: 18px; line-height: 1.8; color: #333;">
+                        <strong>النشاط:</strong> قل اسم جزء الجسم بالعربية وأشير إليه<br><br>
+                        <strong>التعليمات:</strong><br>
+                        1. المعلمة تشير إلى عينها وتسأل: "ما هذا؟" 👁️<br>
+                        2. الطفل يقول: "عَيْن" ويشير إلى عينه<br>
+                        3. كرري مع باقي الأجزاء<br><br>
+                        <strong>الهدف:</strong> نطق أسماء أجزاء الجسم بالعربية والإشارة إليها ✅
+                    </p>
+                </div>
+                
+                <div id="extendingActivity" class="hidden" style="margin-top: 30px; padding: 30px; background: #f8d7da; border-radius: 15px; border: 3px solid #dc3545;">
+                    <h3 style="font-size: 24px; margin-bottom: 20px; color: #721c24;">⏳ نشاط مستوى التحدي (TLAG)</h3>
+                    <p style="font-size: 18px; line-height: 1.8; color: #333;">
+                        <strong>النشاط:</strong> كوّن جملة كاملة عن جزء من الجسم<br><br>
+                        <strong>التعليمات:</strong><br>
+                        1. المعلمة تسأل: "ماذا نفعل بالعين؟" 👁️<br>
+                        2. الطفل يقول: "نرى بالعين" أو "العين للنظر"<br>
+                        3. كرري مع:<br>
+                        &nbsp;&nbsp;&nbsp;• الأذن → نسمع بالأذن 👂<br>
+                        &nbsp;&nbsp;&nbsp;• اليد → نمسك بالي��� ✋<br>
+                        &nbsp;&nbsp;&nbsp;• الرجل → نمشي بالرجل 🦶<br><br>
+                        <strong>الهدف:</strong> التفكير النقدي وربط أجزاء الجسم بوظائفها 🧠✅
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Show Me / Random Call -->
+        <div class="lesson-section">
+            <div class="section-title">🙋 الجميع يريني + النداء العشوائي</div>
+            <div class="activity-content">
+                <div style="background: white; padding: 30px; border-radius: 15px; border: 3px solid #667eea; margin-bottom: 20px;">
+                    <h3 style="font-size: 22px; margin-bottom: 15px; color: #764ba2;">👀 الجميع يريني</h3>
+                    <p style="font-size: 18px; line-height: 1.8; color: #333;">
+                        المعلمة تقول: "الجميع يريني... عينك!" 👁️<br>
+                        جميع الأطفال يشيرون إلى أعينهم في نفس الوقت!<br><br>
+                        كرري مع: أذن، أنف، فم، يد، رجل
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 30px; border-radius: 15px; border: 3px solid #28a745;">
+                    <h3 style="font-size: 22px; margin-bottom: 15px; color: #28a745;">🎲 النداء العشوائي</h3>
+                    <p style="font-size: 18px; line-height: 1.8; color: #333;">
+                        اختاري طالباً عشوائياً واسأليه:<br>
+                        • "يا أحمد، أين أنفك؟" 👃<br>
+                        • "يا فاطمة، قولي لي اسم هذا الجزء" (تشيرين لليد) ✋<br><br>
+                        <strong>💡 نصيحة:</strong> استخدمي أعواد الآيس كريم مكتوب عليها أسماء الطلاب لضمان العشوائية!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Exit Ticket -->
+        <div class="lesson-section">
+            <div class="section-title">🎫 Exit Ticket - تذكرة الخروج</div>
+            <div class="activity-content">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 15px; text-align: center;">
+                    <h3 style="font-size: 28px; margin-bottom: 20px;">📝 تقييم سريع</h3>
+                    <p style="font-size: 20px; line-height: 1.8;">
+                        قبل أن نغادر، كل طفل يجيب على:<br><br>
+                        <strong style="font-size: 24px;">"أشير إلى عينك وقل: عَيْن"</strong> 👁️<br><br>
+                        إذا أجاب بشكل صحيح، يحصل على ملصق نجمة ⭐
+                    </p>
+                </div>
+                
+                <div style="margin-top: 25px; padding: 20px; background: #d1f2eb; border-radius: 10px; border-right: 5px solid #28a745;">
+                    <strong>✅ معايير النجاح:</strong>
+                    <p style="margin-top: 10px; font-size: 16px; line-height: 1.6;">
+                        • الطفل يشير إلى الجزء الصحيح<br>
+                        • الطفل ينطق الكلمة (حتى لو مع أخطاء بسيطة)<br>
+                        • الطفل واثق ومبتسم 😊
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completion Message -->
+        <div class="lesson-section" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; text-align: center;">
+            <h2 style="font-size: 36px; margin-bottom: 15px;">🎉 أحسنتِ!</h2>
+            <p style="font-size: 20px; line-height: 1.8;">
+                لقد أكملتِ درس "جسمي" بنجاح!<br>
+                نتمنى لك ولطلابك رحلة تعليمية ممتعة 🌟
+            </p>
+        </div>
+    </div>
+
+    <!-- Renew Modal -->
+    <div id="renewModal" class="modal">
+        <div class="modal-content">
+            <h3>🔄 تجديد الاشتراك</h3>
+            <div class="input-group">
+                <label>مدة التجديد</label>
+                <select id="renewDuration" style="width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px;">
+                    <option value="1">شهر واحد</option>
+                    <option value="3">3 أشهر</option>
+                    <option value="6">6 أشهر</option>
+                    <option value="12">سنة كاملة</option>
+                </select>
+            </div>
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+                <button class="btn" onclick="confirmRenew()">تجديد</button>
+                <button class="btn btn-secondary" onclick="closeRenewModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage (Using localStorage)
+        let currentUser = null;
+        let renewingEmail = null;
+        const ADMIN_EMAIL = 'Dodosalem77.ds@gmail.com';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            loadUsers();
+        });
+
+        // Check if user is logged in
+        function checkLoginStatus() {
+            const loggedInUser = localStorage.getItem('currentUser');
+            if (loggedInUser) {
+                currentUser = loggedInUser;
+                if (currentUser === ADMIN_EMAIL) {
+                    showAdminPanel();
+                } else {
+                    showLessonPage();
+                }
+            } else {
+                showLoginPage();
+            }
+        }
+
+        // Login Function
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            
+            if (!email) {
+                showError('loginError', 'الرجاء إدخال البريد الإلكتروني');
+                return;
+            }
+
+            // Admin login (case insensitive)
+            if (email === ADMIN_EMAIL.toLowerCase() || email === 'admin') {
+                currentUser = ADMIN_EMAIL;
+                localStorage.setItem('currentUser', ADMIN_EMAIL);
+                hideError('loginError');
+                showAdminPanel();
+                return;
+            }
+
+            // Check if user exists and has valid subscription
+            const users = getUsers();
+            const user = users.find(u => u.email.toLowerCase() === email);
+
+            if (!user) {
+                showError('loginError', 'هذا البريد غير مسجل. تواصلي مع المشرفة.');
+                return;
+            }
+
+            const now = new Date();
+            const expiryDate = new Date(user.expiryDate);
+
+            if (expiryDate < now) {
+                showError('loginError', 'انتهت صلاحية اشتراكك. تواصلي مع المشرفة للتجديد.');
+                return;
+            }
+
+            // Successful login
+            currentUser = email;
+            localStorage.setItem('currentUser', email);
+            hideError('loginError');
+            showLessonPage();
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showLoginPage();
+        }
+
+        // Page Navigation
+        function showLoginPage() {
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('adminPage').classList.add('hidden');
+            document.getElementById('lessonPage').classList.add('hidden');
+            document.getElementById('loginEmail').value = '';
+            hideError('loginError');
+        }
+
+        function showAdminPanel() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('adminPage').classList.remove('hidden');
+            document.getElementById('lessonPage').classList.add('hidden');
+            loadUsers();
+            updateUsersList();
+        }
+
+        function showLessonPage() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('adminPage').classList.add('hidden');
+            document.getElementById('lessonPage').classList.remove('hidden');
+            
+            // Set teacher name
+            const teacherName = currentUser.split('@')[0];
+            document.getElementById('teacherName').textContent = teacherName;
+        }
+
+        // User Management
+        function getUsers() {
+            const users = localStorage.getItem('users');
+            return users ? JSON.parse(users) : [];
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        function loadUsers() {
+            // Initialize with empty array if no users
+            if (!localStorage.getItem('users')) {
+                saveUsers([]);
+            }
+        }
+
+        function addUser() {
+            const email = document.getElementById('newUserEmail').value.trim();
+            const duration = parseInt(document.getElementById('subscriptionDuration').value);
+
+            if (!email) {
+                showError('adminError', 'الرجاء إدخال البريد الإلكتروني');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                showError('adminError', 'البريد الإلكتروني غير صحيح');
+                return;
+            }
+
+            const users = getUsers();
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                showError('adminError', 'هذا البريد مسجل مسبقاً');
+                return;
+            }
+
+            // Calculate expiry date
+            const expiryDate = new Date();
+            expiryDate.setMonth(expiryDate.getMonth() + duration);
+
+            // Add user
+            users.push({
+                email: email,
+                expiryDate: expiryDate.toISOString(),
+                addedDate: new Date().toISOString()
+            });
+
+            saveUsers(users);
+            updateUsersList();
+
+            // Clear form
+            document.getElementById('newUserEmail').value = '';
+            showSuccess('adminSuccess', 'تمت إضافة المعلمة بنجاح ✅');
+
+            setTimeout(() => hideSuccess('adminSuccess'), 3000);
+        }
+
+        function deleteUser(email) {
+            if (!confirm('هل أنت متأكدة من حذف هذه المعلمة؟')) {
+                return;
+            }
+
+            let users = getUsers();
+            users = users.filter(u => u.email !== email);
+            saveUsers(users);
+            updateUsersList();
+            showSuccess('adminSuccess', 'تم حذف المعلمة ✅');
+            setTimeout(() => hideSuccess('adminSuccess'), 3000);
+        }
+
+        function openRenewModal(email) {
+            renewingEmail = email;
+            document.getElementById('renewModal').classList.add('show');
+        }
+
+        function closeRenewModal() {
+            renewingEmail = null;
+            document.getElementById('renewModal').classList.remove('show');
+        }
+
+        function confirmRenew() {
+            const duration = parseInt(document.getElementById('renewDuration').value);
+            const users = getUsers();
+            const userIndex = users.findIndex(u => u.email === renewingEmail);
+
+            if (userIndex !== -1) {
+                const currentExpiry = new Date(users[userIndex].expiryDate);
+                const now = new Date();
+                
+                // If expired, start from now, otherwise extend from current expiry
+                const baseDate = currentExpiry > now ? currentExpiry : now;
+                baseDate.setMonth(baseDate.getMonth() + duration);
+                
+                users[userIndex].expiryDate = baseDate.toISOString();
+                saveUsers(users);
+                updateUsersList();
+                closeRenewModal();
+                showSuccess('adminSuccess', 'تم تجديد الاشتراك بنجاح ✅');
+                setTimeout(() => hideSuccess('adminSuccess'), 3000);
+            }
+        }
+
+        function updateUsersList() {
+            const users = getUsers();
+            const usersList = document.getElementById('usersList');
+            const userCount = document.getElementById('userCount');
+
+            userCount.textContent = users.length;
+
+            if (users.length === 0) {
+                usersList.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">لا توجد معلمات مسجلات</p>';
+                return;
+            }
+
+            const now = new Date();
+            let html = '';
+
+            users.forEach(user => {
+                const expiryDate = new Date(user.expiryDate);
+                const isExpired = expiryDate < now;
+                const daysLeft = Math.ceil((expiryDate - now) / (1000 * 60 * 60 * 24));
+
+                const expiryClass = isExpired ? 'expired' : 'active';
+                const expiryText = isExpired 
+                    ? '❌ منتهي الصلاحية' 
+                    : `✅ صالح لمدة ${daysLeft} يوم`;
+
+                html += `
+                    <div class="user-item">
+                        <div class="user-info">
+                            <div class="user-email">${user.email}</div>
+                            <div class="user-expiry ${expiryClass}">${expiryText}</div>
+                            <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                                تاريخ الانتهاء: ${expiryDate.toLocaleDateString('ar-EG')}
+                            </div>
+                        </div>
+                        <div class="user-actions">
+                            <button class="btn-small btn-renew" onclick="openRenewModal('${user.email}')">🔄 تجديد</button>
+                            <button class="btn-small btn-delete" onclick="deleteUser('${user.email}')">🗑️ حذف</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            usersList.innerHTML = html;
+        }
+
+        // Activity Level Display
+        function showLevelActivity(level) {
+            // Hide all activities
+            document.getElementById('foundationActivity').classList.add('hidden');
+            document.getElementById('developingActivity').classList.add('hidden');
+            document.getElementById('extendingActivity').classList.add('hidden');
+
+            // Show selected activity
+            document.getElementById(level + 'Activity').classList.remove('hidden');
+
+            // Scroll to activity
+            document.getElementById(level + 'Activity').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Error/Success Messages
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        function hideError(elementId) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'none';
+        }
+
+        function showSuccess(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        function hideSuccess(elementId) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'none';
+        }
+
+        // Handle Enter key on login
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('loginEmail').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
